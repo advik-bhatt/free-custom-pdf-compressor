@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Custom File Compressor — compress any file to a target size</title>
+  <meta name="description" content="Free, private, in-browser file compressor. Shrink images and PDFs to a custom target size you choose, or losslessly compress any other file. Nothing is uploaded — everything runs on your device." />
+  <meta name="theme-color" content="#6d5efc" />
+  <meta property="og:title" content="Free Custom File Compressor" />
+  <meta property="og:description" content="Compress images and PDFs to any custom size, right in your browser. 100% free and private." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%9C%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="logo">🗜️</div>
+      <h1>Free Custom File Compressor</h1>
+      <p class="tagline">
+        Pick any file, type the size you want, and compress it — right here in your browser.
+        Nothing is uploaded. Your files never leave your device.
+      </p>
+    </header>
+
+    <section class="card" id="workspace">
+      <!-- Step 1: choose a file -->
+      <div id="picker">
+        <label id="drop" for="fileInput" tabindex="0" aria-label="Choose a file or drag it here">
+          <input type="file" id="fileInput" hidden />
+          <div class="drop-icon">📂</div>
+          <div class="drop-title">Drag &amp; drop a file here</div>
+          <div class="drop-sub">or <span class="link">browse your device</span></div>
+          <div class="drop-hint">Images &amp; PDFs can be shrunk to an exact target size. Any other file gets maximum lossless compression.</div>
+        </label>
+      </div>
+
+      <!-- Step 2: configure + compress -->
+      <div id="fileCard" class="hidden">
+        <div class="file-row">
+          <div class="file-thumb" id="fileThumb">📄</div>
+          <div class="file-info">
+            <div class="file-name" id="fileName">file</div>
+            <div class="file-meta" id="fileMeta">—</div>
+          </div>
+          <button class="ghost" id="changeFileBtn" type="button">Change</button>
+        </div>
+
+        <div class="mode-note" id="modeNote"></div>
+
+        <div class="controls">
+          <div class="field target-field">
+            <label for="targetValue">Target size</label>
+            <div class="target-input">
+              <input type="number" id="targetValue" min="1" step="1" inputmode="decimal" />
+              <select id="targetUnit" aria-label="Size unit">
+                <option value="KB">KB</option>
+                <option value="MB" selected>MB</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field format-field hidden" id="formatField">
+            <label for="format">Output format</label>
+            <select id="format">
+              <option value="image/jpeg">JPEG — best compatibility</option>
+              <option value="image/webp">WebP — usually smaller</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="primary" id="compressBtn" type="button">Compress</button>
+      </div>
+
+      <!-- Progress -->
+      <div id="status" class="hidden">
+        <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+        <div class="status-text" id="statusText">Working…</div>
+      </div>
+
+      <!-- Error -->
+      <div id="error" class="hidden" role="alert"></div>
+
+      <!-- Result -->
+      <div id="result" class="hidden">
+        <div class="result-head">
+          <span class="result-badge" id="resultBadge">Done</span>
+          <h2 id="resultTitle">Compressed</h2>
+        </div>
+        <div class="result-body">
+          <img id="preview" class="hidden" alt="Preview of the compressed image" />
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-label">Original</span>
+              <span class="stat-value" id="origSize">—</span>
+            </div>
+            <div class="stat arrow">→</div>
+            <div class="stat">
+              <span class="stat-label">Compressed</span>
+              <span class="stat-value accent" id="newSize">—</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">Saved</span>
+              <span class="stat-value" id="saved">—</span>
+            </div>
+          </div>
+          <p class="result-note" id="resultNote"></p>
+          <div class="result-actions">
+            <a class="primary" id="downloadBtn" download>⬇ Download</a>
+            <button class="ghost" id="resetBtn" type="button">Compress another file</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="explainer">
+      <h3>How it works &amp; what's actually possible</h3>
+      <ul>
+        <li><strong>Images (JPEG, PNG, WebP…)</strong> — re-encoded and, if needed, gently scaled down until they fit your exact target size. This is lossy: quality drops to hit small targets.</li>
+        <li><strong>PDFs</strong> — each page is rendered and re-compressed to approach your target. Great for shrinking scan-heavy PDFs. Note: pages become images, so text is no longer selectable.</li>
+        <li><strong>Any other file</strong> — compressed losslessly with gzip. This never loses data, but it <em>cannot</em> guarantee an arbitrary target: a file can only shrink as much as its redundancy allows. Already-compressed files (zip, mp4, docx…) may barely change.</li>
+      </ul>
+      <p class="fineprint">
+        100% free. No accounts, no servers, no uploads — every byte is processed locally in your browser using the Canvas, Compression&nbsp;Stream and PDF.js APIs. Very large files are limited only by your device's memory.
+      </p>
+    </section>
+
+    <footer class="foot">
+      <span>Made for quick, private file compression.</span>
+    </footer>
+  </main>
+
+  <noscript>
+    <div class="noscript">This tool runs entirely in your browser and needs JavaScript enabled.</div>
+  </noscript>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
