@@ -1,5 +1,7 @@
 # Free Custom File Compressor
 
+I got tired of all the paid apps out there.
+
 A free, **100% in-browser** file compressor. Pick any file, type the size you want,
 and it compresses locally on your device. **Nothing is uploaded** — there's no server,
 no account, and no file-size limit beyond your own device's memory.
